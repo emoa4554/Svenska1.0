@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swedish Fast Track · B2 in 6 months</title>
+
+<style>
+:root{
+--ink:#20352c;--muted:#66756c;--green:#316c52;
+--green2:#e8f2eb;--paper:#f5f7f3;--card:#fff;
+--line:#e1e8e0;--red:#a74d48;
+--shadow:0 10px 28px rgba(32,53,44,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,select,input{font:inherit}
+button{cursor:pointer}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:980px;margin:auto;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;font-size:19px;letter-spacing:-.4px}
+.brand span{color:var(--green)}
+.stats{display:flex;gap:10px;font-size:13px;font-weight:700;color:var(--muted)}
+.stat{background:var(--paper);border:1px solid var(--line);padding:7px 10px;border-radius:20px}
+.hero{padding:24px 0 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:end}
+.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.12;margin:0 0 8px;letter-spacing:-1px}
+.hero p{margin:0;color:var(--muted)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.select,button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;color:var(--ink)}
+button:hover{border-color:var(--green);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.secondary{background:var(--green2);border-color:#cfe0d3;color:var(--green)}
+.danger{color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.panel,.side-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.panel{padding:16px}
+.side{display:grid;gap:12px}
+.side-card{padding:15px}
+.side-card h3{margin:0 0 10px;font-size:15px}
+.progress-track{height:8px;background:#edf1ed;border-radius:9px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--green);transition:width .25s}
+.dayline{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.tag{display:inline-flex;padding:4px 9px;border-radius:99px;background:var(--green2);color:var(--green);font-weight:700;font-size:12px}
+.lesson-title{font-size:24px;letter-spacing:-.5px;margin:6px 0}
+.tabs{display:flex;gap:6px;overflow:auto;padding:5px 0 12px}
+.tab{white-space:nowrap;padding:8px 11px;border-radius:10px;background:#f7f9f6}
+.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.content{min-height:290px}
+.section-title{font-size:18px;margin:8px 0 12px}
+.word{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.word:last-child{border-bottom:0}
+.wordmain{flex:1;min-width:0}
+.sv{font-weight:800;font-size:17px}
+.meta{font-size:13px;color:var(--muted)}
+.sound{padding:8px 10px;border-radius:10px;background:var(--green2);color:var(--green);border:1px solid transparent}
+.sentence{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fcfdfb}
+.sentence p{margin:0 0 5px;font-weight:650}
+.sentence .translation{color:var(--muted);font-size:14px}
+.rowbtns{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.boxnote{background:#f8faf8;border-left:3px solid var(--green);padding:12px;border-radius:9px;margin:10px 0}
+.quiz-q{font-weight:750;margin:12px 0}
+.choices{display:grid;gap:8px}
+.choice{text-align:left}
+.choice.correct{background:#e3f2e6;border-color:#76aa85}
+.choice.wrong{background:#fae8e6;border-color:#cf8580}
+.feedback{min-height:26px;margin-top:8px;font-weight:700}
+.small{font-size:13px;color:var(--muted)}
+.vocab-count{font-size:30px;font-weight:850;letter-spacing:-1px}
+.footer{color:var(--muted);font-size:12px;padding:18px 0}
+.hidden{display:none!important}
+.lessonlist{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.daybtn{padding:8px 4px;font-size:12px;border-radius:9px}
+.daybtn.done{background:var(--green2);color:var(--green);border-color:#c9dfd0}
+.daybtn.current{outline:2px solid var(--green)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:20;display:none}
+.input{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;margin:6px 0}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.justify{justify-content:space-between}
+@media(max-width:760px){
+.grid{grid-template-columns:1fr}
+.side{grid-template-columns:1fr 1fr}
+.hero{align-items:start}
+.wrap{padding:12px}
+.lessonlist{grid-template-columns:repeat(7,1fr)}
+.stats{gap:5px}
+.stat{padding:6px 7px;font-size:12px}
+}
+@media(max-width:460px){
+.side{grid-template-columns:1fr}
+.top{align-items:start;flex-wrap:wrap}
+.stats{width:100%}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap top">
+<div class="brand">🇸🇪 Swedish <span>Fast Track</span></div>
+<div class="stats">
+<div class="stat">🔥 <b id="streak">0</b></div>
+<div class="stat">⭐ <b id="xp">0</b> XP</div>
+<div class="stat">📚 <b id="uniqueCount">0</b> words</div>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<div class="hero">
+<div>
+<h1>Your six-month route to B2</h1>
+<p>Focused Swedish practice. Learn, retrieve, listen, and use it every day.</p>
+</div>
+<div class="controls">
+<select class="select" id="level">
+<option>A1 · Foundation</option>
+<option>A2 · Elementary</option>
+<option>B1 · Independent</option>
+<option>B2 · Upper intermediate</option>
+</select>
+<select class="select" id="track">
+<option value="life">Everyday Swedish</option>
+<option value="work">Professional Swedish</option>
+</select>
+</div>
+</div>
+
+<div class="grid">
+<section class="panel">
+<div class="dayline">
+<div>
+<span class="tag" id="leveltag">A1 · Day 1</span>
+<h2 class="lesson-title" id="theme">Getting to know people</h2>
+</div>
+<button id="completeBtn" class="primary">Finish lesson ✓</button>
+</div>
+
+<div class="progress-track"><div id="lessonProgress" class="progress-fill"></div></div>
+
+<div class="tabs" id="tabs">
+<button class="tab active" data-tab="learn">Learn</button>
+<button class="tab" data-tab="listen">Listen</button>
+<button class="tab" data-tab="grammar">Grammar</button>
+<button class="tab" data-tab="practice">Practice</button>
+<button class="tab" data-tab="speak">Speak & write</button>
+</div>
+
+<div class="content" id="content"></div>
+
+<div class="rowbtns">
+<button class="secondary" id="prevDay">← Previous</button>
+<button class="secondary" id="nextDay">Next →</button>
+<button id="listenAll" class="secondary">▶ Listen to lesson</button>
+<button id="stopAudio" class="danger">■ Stop audio</button>
+</div>
+
+<div id="audioStatus" class="small" aria-live="polite"></div>
+</section>
+
+<aside class="side">
+<div class="side-card">
+<h3>Vocabulary progress</h3>
+<div class="vocab-count"><span id="vocabNum">0</span> <span class="small">unique words</span></div>
+<div class="progress-track"><div class="progress-fill" id="vocabProgress"></div></div>
+<p class="small">Words you mark as learned count once.</p>
+<button class="secondary" id="reviewBtn">Review saved words</button>
+</div>
+
+<div class="side-card">
+<h3>Six-month milestone</h3>
+<div class="flex justify">
+<span class="small">Current stage</span>
+<b id="stage">A1 foundations</b>
+</div>
+<div class="progress-track" style="margin:8px 0"><div class="progress-fill" id="overallProgress"></div></div>
+<p class="small" id="overallText">Day 1 of 180</p>
+<button class="secondary" id="pathBtn">Show learning path</button>
+<div id="path" class="hidden"><div class="lessonlist" id="dayGrid"></div></div>
+</div>
+
+<div class="side-card">
+<h3>Study tip</h3>
+<p class="small">Say every example out loud. Hide the translation, retrieve the meaning, then use the word in your own sentence.</p>
+</div>
+</aside>
+</div>
+
+<div class="footer">External sentence examples are optional and may be unavailable. Built-in lessons work offline. Browser speech depends on the Swedish voices installed on your device.</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+const WORDS=[
+['hej','hello','interjection'],['tack','thank you','interjection'],['ursäkta','excuse me','interjection'],['snälla','please','adverb'],['ja','yes','adverb'],['nej','no','adverb'],['kanske','maybe','adverb'],['alltid','always','adverb'],['ibland','sometimes','adverb'],['aldrig','never','adverb'],['idag','today','adverb'],['imorgon','tomorrow','adverb'],['igår','yesterday','adverb'],['nu','now','adverb'],['sen','later','adverb'],['här','here','adverb'],['där','there','adverb'],['hem','home','adverb'],['arbete','work','ett · plural arbeten','noun'],['en fråga','a question','en · plural frågor','noun'],['ett svar','an answer','ett · plural svar','noun'],['en vän','a friend','en · plural vänner','noun'],['en familj','a family','en · plural familjer','noun'],['en person','a person','en · plural personer','noun'],['ett barn','a child','ett · plural barn','noun'],['en dag','a day','en · plural dagar','noun'],['en vecka','a week','en · plural veckor','noun'],['en månad','a month','en · plural månader','noun'],['ett år','a year','ett · plural år','noun'],['en tid','time','en · plural tider','noun'],['ett hem','a home','ett · plural hem','noun'],['en stad','a city','en · plural städer','noun'],['ett land','a country','ett · plural länder','noun'],['en gata','a street','en · plural gator','noun'],['en butik','a shop','en · plural butiker','noun'],['en mat','food','en · plural maträtter','noun'],['ett kaffe','a coffee','ett · plural kaffe','noun'],['ett vatten','water','ett · usually mass noun','noun'],['en frukost','breakfast','en · plural frukostar','noun'],['en lunch','lunch','en · plural luncher','noun'],['en middag','dinner','en · plural middagar','noun'],['att vara','to be','är · var · varit','verb'],['att ha','to have','har · hade · haft','verb'],['att göra','to do/make','gör · gjorde · gjort','verb'],['att gå','to go/walk','går · gick · gått','verb'],['att komma','to come','kommer · kom · kommit','verb'],['att vilja','to want','vill · ville · velat','verb'],['att kunna','can/be able','kan · kunde · kunnat','verb'],['att behöva','to need','behöver · behövde','verb'],['att säga','to say','säger · sa · sagt','verb'],['att tänka','to think','tänker · tänkte · tänkt','verb'],['att prata','to talk','pratar · pratade','verb'],['att förstå','to understand','förstår · förstod · förstått','verb'],['att lära','to learn','lär · lärde · lärt','verb'],['att arbeta','to work','arbetar · arbetade','verb'],['att köpa','to buy','köper · köpte · köpt','verb'],['att betala','to pay','betalar · betalade','verb'],['att öppna','to open','öppnar · öppnade','verb'],['att stänga','to close','stänger · stängde','verb'],['att vänta','to wait','väntar · väntade','verb'],['att hjälpa','to help','hjälper · hjälpte · hjälpt','verb'],['bra','good/well','adjective/adverb'],['dålig','bad','adjective'],['stor','big','adjective'],['liten','small','adjective'],['ny','new','adjective'],['gammal','old','adjective'],['viktig','important','adjective'],['svår','difficult','adjective'],['lätt','easy/light','adjective'],['snabb','fast','adjective'],['långsam','slow','adjective'],['trött','tired','adjective'],['glad','happy','adjective'],['hungrig','hungry','adjective'],['sjuk','ill','adjective'],['ledig','free/off work','adjective'],['en chef','a manager','en · plural chefer','noun'],['ett möte','a meeting','ett · plural möten','noun'],['en kollega','a colleague','en · plural kollegor','noun'],['ett företag','a company','ett · plural företag','noun'],['en kund','a customer','en · plural kunder','noun'],['en uppgift','a task','en · plural uppgifter','noun'],['ett projekt','a project','ett · plural projekt','noun'],['en deadline','a deadline','en · plural deadlines','noun'],['ett beslut','a decision','ett · plural beslut','noun'],['en lösning','a solution','en · plural lösningar','noun'],['ett problem','a problem','ett · plural problem','noun'],['en möjlighet','an opportunity','en · plural möjligheter','noun'],['ett mål','a goal','ett · plural mål','noun'],['en plan','a plan','en · plural planer','noun'],['ett förslag','a proposal','ett · plural förslag','noun'],['en rapport','a report','en · plural rapporter','noun'],['en erfarenhet','an experience','en · plural erfarenheter','noun'],['en kompetens','a skill','en · plural kompetenser','noun'],['ett ansvar','a responsibility','ett · plural ansvar','noun'],['en lön','a salary','en · plural löner','noun'],['en arbetsplats','a workplace','en · plural arbetsplatser','noun'],['effektiv','efficient','adjective'],['tydlig','clear','adjective'],['flexibel','flexible','adjective'],['självständig','independent','adjective'],['att samarbeta','to collaborate','samarbetar · samarbetade','verb'],['att utveckla','to develop','utvecklar · utvecklade','verb'],['att förbättra','to improve','förbättrar · förbättrade','verb'],['att föreslå','to suggest','föreslår · föreslog','verb'],['att påverka','to influence','påverkar · påverkade','verb'],['att prioritera','to prioritize','prioriterar · prioriterade','verb'],['att sammanfatta','to summarize','sammanfattar · sammanfattade','verb'],['att förklara','to explain','förklarar · förklarade','verb'],['att diskutera','to discuss','diskuterar · diskuterade','verb'],['att hålla med','to agree','håller med · höll med','verb'],['att hålla en deadline','to meet a deadline','expression'],['i förväg','in advance','expression'],['på grund av','because of','expression'],['å andra sidan','on the other hand','expression'],['det beror på','it depends','expression'],['så småningom','eventually','expression'],['i stället för','instead of','expression'],['med andra ord','in other words','expression'],['ta hänsyn till','take into account','expression'],['vara överens','agree','expression'],['komma fram till','reach/conclude','expression']
+];
+
+const LIFE_THEMES=['Introductions and first conversations','Daily routines','Food and ordering','Getting around town','Family and relationships','Shopping and errands','Making plans','Home and living','Health and wellbeing','Free time','Weather and seasons','Travel and accommodation','Past experiences','Opinions and preferences','Solving everyday problems','Making conversation','Swedish traditions','Work-life balance','Describing places','Review and fluency'];
+const WORK_THEMES=['Introducing yourself professionally','Your role and responsibilities','Workday routines','Meetings and agendas','Clarifying expectations','Project updates','Deadlines and priorities','Customer communication','Giving feedback','Problem solving','Presenting an idea','Negotiating options','Workplace culture','Writing professional messages','Handling disagreement','Reporting progress','Decision making','Leadership and initiative','Reflecting on results','Professional review'];
+
+const GRAMMAR=[
+['V2 word order','In a main clause, the finite verb normally comes in position two: “Idag arbetar jag hemma.” If a time phrase comes first, the subject follows the verb.'],
+['Questions','Yes/no questions usually begin with the verb: “Har du tid?” Wh-questions begin with the question word: “När börjar mötet?”'],
+['Present tense','Many verbs end in -r: arbetar, pratar, bor. The form does not change with the subject.'],
+['Past tense','Use the preterite for a completed event in a past context: “Jag ringde henne igår.”'],
+['Perfect tense','Use har + supine for past action connected to the present: “Jag har skickat mejlet.”'],
+['Future','Swedish often uses present with a time expression: “Vi ses imorgon.” You can also use ska + infinitive for plans.'],
+['En and ett','Learn each noun with its article. Indefinite: en bil, ett hus. Definite: bilen, huset.'],
+['Adjective agreement','With en nouns: en stor bil. With ett nouns: ett stort hus. Plural: stora hus.'],
+['Negation inte','In main clauses, inte usually follows the finite verb: “Jag kommer inte idag.” In subordinate clauses it typically comes before the verb: “... eftersom jag inte kan.”'],
+['Subordinate clauses','Common starters include eftersom, att, när, om and fastän. In a subordinate clause, inte usually comes before the finite verb.'],
+['Comparisons','Comparative often ends in -are and superlative in -ast: snabb, snabbare, snabbast. Some forms are irregular: bra, bättre, bäst.'],
+['Pronouns','Subject forms include jag, du, han, hon, vi, ni, de. Object forms include mig, dig, honom, henne, oss, er, dem.'],
+['Prepositions','Prepositions are best learned in phrases: på jobbet, hemma, i Sverige, till mötet, med kollegor.'],
+['Reflexive verbs','Some verbs use sig: känna sig, sätta sig, lägga sig. Example: “Jag känner mig trött.”'],
+['Passive voice','The -s passive can describe processes: “Ansökan skickas idag.” Use it when the actor is less important.'],
+['Relative clauses','Som often connects a noun to extra information: “Personen som ringde är min chef.”'],
+['Conditionals','Use skulle + infinitive for hypothetical or polite phrasing: “Jag skulle gärna hjälpa till.”'],
+['Connectors for B1/B2','Build flow with däremot, dessutom, därför, trots att, medan, följaktligen.'],
+['Reported speech','Common pattern: “Hon sa att hon skulle komma.” Maintain tense and pronoun perspective naturally.'],
+['Nuance and register','Choose neutral/professional phrases over direct translations. “Jag undrar om…” softens a request; “Jag skulle vilja…” is polite.']
+];
+
+const EXAMPLES=[
+['Jag heter Alex och bor i Sverige.','My name is Alex and I live in Sweden.'],
+['Jag arbetar på vardagar och är ledig på helgerna.','I work on weekdays and have weekends off.'],
+['Kan du hjälpa mig, tack?','Can you help me, please?'],
+['Jag förstår, men jag behöver lite mer information.','I understand, but I need a little more information.'],
+['Vi kan prata om det efter mötet.','We can talk about it after the meeting.'],
+['Jag brukar ta en promenad efter jobbet.','I usually go for a walk after work.'],
+['Det låter bra. Vilken tid passar dig?','That sounds good. What time works for you?'],
+['Jag håller med, eftersom det är en bra lösning.','I agree because it is a good solution.'],
+['Å andra sidan behöver vi tänka på kostnaden.','On the other hand, we need to consider the cost.'],
+['Kan vi sammanfatta de viktigaste punkterna?','Can we summarize the most important points?'],
+['Jag skulle vilja föreslå en annan plan.','I would like to suggest another plan.'],
+['Det beror på hur mycket tid vi har.','It depends on how much time we have.'],
+['Jag återkommer när jag har mer information.','I will get back to you when I have more information.'],
+['Vi behöver prioritera uppgiften och hålla deadline.','We need to prioritize the task and meet the deadline.'],
+['Trots att det var svårt lyckades vi till slut.','Although it was difficult, we succeeded in the end.']
+];
+
+const STORAGE='svfasttrack_v1';
+const fresh={done:[],words:{},xp:0,streak:0,lastDate:'',day:1,level:0,track:'life'};
+let state;
+try{state={...fresh,...JSON.parse(localStorage.getItem(STORAGE)||'{}')};state.words=state.words||{};state.done=state.done||[]}catch(e){state={...fresh}}
+let tab='learn',quizIndex=0,quizAnswered=false,quizItems=[],remoteExamples=[],speechQueue=[],speaking=false,day=state.day||1;
+
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch(e){toast('Saving is blocked in this browser.')}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function dateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function levelName(){return ['A1','A2','B1','B2'][state.level||0]}
+function currentTheme(){let themes=state.track==='life'?LIFE_THEMES:WORK_THEMES;return themes[(day-1)%themes.length]}
+function dayWords(){let offset=(day-1)*8;let trackOffset=state.track==='work'?75:0;let pool=WORDS.slice(trackOffset,trackOffset+WORDS.length);let selected=[];for(let i=0;i<8;i++){selected.push(pool[(offset+i)%pool.length])}return selected}
+function lessonKey(){return `${state.track}-${state.level}-${day}`}
+function sentenceSet(){let start=(day*3)%EXAMPLES.length;return Array.from({length:5},(_,i)=>EXAMPLES[(start+i)%EXAMPLES.length])}
+function stageLabel(){return ['A1 foundations','A2 building','B1 independence','B2 fluency'][state.level||0]}
+
+function renderHeader(){
+$('streak').textContent=state.streak||0;
+$('xp').textContent=state.xp||0;
+$('uniqueCount').textContent=Object.keys(state.words).length;
+$('vocabNum').textContent=Object.keys(state.words).length;
+$('vocabProgress').style.width=Math.min(100,Object.keys(state.words).length/1200*100)+'%';
+$('overallProgress').style.width=Math.min(100,(state.done.length/180)*100)+'%';
+$('overallText').textContent=`${state.done.length} completed lesson${state.done.length===1?'':'s'} of 180`;
+$('stage').textContent=stageLabel();
+$('level').selectedIndex=state.level||0;
+$('track').value=state.track||'life';
+}
+
+function renderLesson(){
+day=state.day||1;
+$('leveltag').textContent=`${levelName()} · Day ${day}`;
+$('theme').textContent=currentTheme();
+$('lessonProgress').style.width=(state.done.includes(lessonKey())?100:0)+'%';
+$('completeBtn').textContent=state.done.includes(lessonKey())?'Completed ✓':'Finish lesson ✓';
+renderHeader();
+if(tab==='learn')renderLearn();
+else if(tab==='listen')renderListen();
+else if(tab==='grammar')renderGrammar();
+else if(tab==='practice')renderPractice();
+else renderSpeak();
+document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+}
+
+function renderLearn(){
+const words=dayWords();let sentences=sentenceSet();
+let html='<h3 class="section-title">Vocabulary</h3>';
+words.forEach((w,i)=>{
+const key=w[0].toLowerCase();let learned=!!state.words[key];
+html+=`<div class="word"><div class="wordmain"><div class="sv">${esc(w[0])} <span class="meta">${esc(w[2]||'')}</span></div><div class="meta">${esc(w[1])} · ${esc(w[3]||'word')}</div></div><button class="sound" data-say="${attr(w[0])}" title="Hear word">🔊</button><button class="${learned?'secondary':'primary'}" data-mark="${attr(key)}">${learned?'✓ Learned':'Mark learned'}</button></div>`
+});
+html+='<h3 class="section-title">Natural Swedish in context</h3>';
+sentences.forEach((s,i)=>html+=sentenceCard(s,i));
+$('content').innerHTML=html;
+bindSpeechButtons();
+document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{
+let k=b.dataset.mark;
+if(!state.words[k]){state.words[k]=Date.now();save();toast('Added as a unique word!')}
+else toast('Already counted—no duplicate.');
+renderLesson()
+});
+}
+
+function sentenceCard(s,i){
+return `<div class="sentence"><p>${esc(s[0])}</p><div class="translation">${esc(s[1])}</div><div class="flex" style="margin-top:7px"><button class="sound" data-say="${attr(s[0])}">🔊 Listen</button></div></div>`
+}
+
+function renderListen(){
+const s=remoteExamples.length?remoteExamples:sentenceSet();
+$('content').innerHTML=`<h3 class="section-title">Listening and comprehension</h3><p class="small">Play the Swedish first. Read the meaning only after listening. Use the speaker button to repeat at your own pace.</p>${s.map((x,i)=>sentenceCard(x,i)).join('')}<div class="boxnote"><b>Listening challenge</b><br>Listen twice. On the second listen, note the verb and one phrase you recognize. Then say the sentence aloud.</div><button class="primary" id="fetchSentences">Fetch real examples from Tatoeba</button><p class="small" id="apiMsg">External examples require an internet connection and may not always be returned.</p>`;
+bindSpeechButtons();
+$('fetchSentences').onclick=fetchTatoeba;
+}
+
+function renderGrammar(){
+let g=GRAMMAR[(day-1)%GRAMMAR.length];
+$('content').innerHTML=`<h3 class="section-title">${esc(g[0])}</h3><div class="boxnote">${esc(g[1])}</div><h3 class="section-title">Examples</h3>${sentenceSet().slice(0,3).map(sentenceCard).join('')}<p class="small">Tip: make your own example using today's vocabulary.</p>`;
+bindSpeechButtons();
+}
+
+function makeQuiz(){
+const ws=dayWords();
+quizItems=ws.slice(0,5).map((w,i)=>{
+let candidates=WORDS.filter(x=>x[1]!==w[1]);let picks=[];
+while(picks.length<3){let cand=candidates[Math.floor(Math.random()*candidates.length)][1];if(!picks.includes(cand)&&cand!==w[1])picks.push(cand)}
+return {word:w[0],answer:w[1],choices:[w[1],...picks].sort(()=>Math.random()-.5)}
+});
+quizIndex=0;quizAnswered=false
+}
+
+function renderPractice(){
+if(!quizItems.length)makeQuiz();
+if(quizIndex>=quizItems.length){
+$('content').innerHTML=`<div class="boxnote"><h3>Practice finished!</h3><p>You completed ${quizItems.length} recall questions.</p><button class="primary" id="redoQuiz">Try again</button></div>`;
+$('redoQuiz').onclick=()=>{makeQuiz();renderPractice()};
+return
+}
+let q=quizItems[quizIndex];
+$('content').innerHTML=`<h3 class="section-title">Recall practice · ${quizIndex+1}/${quizItems.length}</h3><div class="quiz-q">What does <span class="sv">${esc(q.word)}</span> mean?</div><div class="choices">${q.choices.map(c=>`<button class="choice" data-choice="${attr(c)}">${esc(c)}</button>`).join('')}</div><div class="feedback" id="feedback"></div><button class="primary hidden" id="quizNext">Next question →</button>`;
+document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+if(quizAnswered)return;
+quizAnswered=true;const good=b.dataset.choice===q.answer;
+b.classList.add(good?'correct':'wrong');
+document.querySelectorAll('[data-choice]').forEach(x=>{if(x.dataset.choice===q.answer)x.classList.add('correct');x.disabled=true});
+$('feedback').textContent=good?'Correct! +5 XP':'Correct answer: '+q.answer;
+if(good){state.xp+=5;save();renderHeader()}
+$('quizNext').classList.remove('hidden');
+$('quizNext').onclick=()=>{quizIndex++;quizAnswered=false;renderPractice()}
+})
+}
+
+function renderSpeak(){
+let s=sentenceSet()[day%5];
+$('content').innerHTML=`<h3 class="section-title">Produce Swedish yourself</h3><div class="boxnote"><b>Prompt</b><br>${esc(s[1])}</div><p>Write or say this in Swedish without looking at the translation. Then reveal the model answer.</p><textarea class="input" id="userAnswer" rows="3" placeholder="Write your Swedish sentence here..."></textarea><button class="secondary" id="reveal">Reveal suggested answer</button><div id="model" class="boxnote hidden">${esc(s[0])}</div><h3 class="section-title">Speak it aloud</h3><button class="sound" data-say="${attr(s[0])}">🔊 Hear Swedish model</button>`;
+$('reveal').onclick=()=>{$('model').classList.remove('hidden')};
+bindSpeechButtons()
+}
+
+function bindSpeechButtons(){
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say))
+}
+
+function speak(text,queued=false){
+if(!queued)stopSpeech();
+if(!('speechSynthesis' in window)){toast('Speech synthesis is not supported on this browser.');return}
+const utter=new SpeechSynthesisUtterance(text);
+utter.lang='sv-SE';
+const voices=speechSynthesis.getVoices();
+const sv=voices.find(v=>v.lang.toLowerCase().startsWith('sv'));
+if(sv)utter.voice=sv;
+utter.rate=.88;
+speechSynthesis.speak(utter);
+$('audioStatus').textContent=sv?`Speaking with ${sv.name}`:'Using the device speech voice; Swedish voice not found on device.'
+}
+
+function stopSpeech(){if(window.speechSynthesis)speechSynthesis.cancel();speaking=false;speechQueue=[]}
+
+async function playAll(){
+stopSpeech();
+const sentences=remoteExamples.length?remoteExamples:sentenceSet();
+speaking=true;
+for(let i=0;i<sentences.length&&speaking;i++){
+speak(sentences[i][0],true);
+await waitSpeechEnd();
+if(speaking)await sleep(1800)
+}
+speaking=false
+}
+
+function waitSpeechEnd(){
+return new Promise(resolve=>{
+let check=0;
+const poll=()=>{
+if(!speaking||!speechSynthesis.speaking||check++>600){resolve();return}
+setTimeout(poll,120)
+};
+setTimeout(poll,150)
+})
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+
+async function fetchTatoeba(){
+const btn=$('fetchSentences');btn.disabled=true;$('apiMsg').textContent='Connecting to Tatoeba…';
+try{
+let q=currentTheme().split(' ')[0];
+const url=`https://api.tatoeba.org/v1/sentences?lang=swe&query=${encodeURIComponent(q)}&limit=10`;
+const res=await fetch(url);if(!res.ok)throw Error('API returned '+res.status);
+const json=await res.json();
+const arr=(json.data||[]).filter(x=>x.text&&x.text.length>12).slice(0,5).map(x=>[x.text,'Example sentence from Tatoeba']);
+if(!arr.length)throw Error('No matching examples returned');
+remoteExamples=arr;renderListen();
+$('apiMsg').textContent='Loaded examples from Tatoeba. Translation may not be provided by this endpoint.'
+}catch(e){
+$('apiMsg').textContent='Could not load external sentences right now; built-in examples remain available.'
+}finally{
+if($('fetchSentences'))$('fetchSentences').disabled=false
+}
+}
+
+function finish(){
+const k=lessonKey();
+if(state.done.includes(k)){toast('Lesson already completed.');return}
+state.done.push(k);state.xp+=20;
+let today=dateKey();
+if(state.lastDate!==today){
+if(state.lastDate){
+let prev=new Date(state.lastDate+'T12:00:00'),now=new Date(today+'T12:00:00');
+let diff=Math.round((now-prev)/86400000);
+state.streak=diff===1?(state.streak||0)+1:1
+}else state.streak=1;
+state.lastDate=today
+}
+state.day=Math.min(180,(state.day||1)+1);
+save();toast('Lesson completed · +20 XP');renderLesson()
+}
+
+function changeDay(n){
+state.day=Math.max(1,Math.min(180,n));day=state.day;tab='learn';remoteExamples=[];quizItems=[];renderLesson()
+}
+
+function showPath(){
+const box=$('path');box.classList.toggle('hidden');
+if(!box.classList.contains('hidden')){
+let grid='';
+for(let i=1;i<=180;i++){
+let done=state.done.includes(`${state.track}-${state.level}-${i}`);
+grid+=`<button class="daybtn ${done?'done':''} ${i===state.day?'current':''}" data-day="${i}" title="Day ${i}">${i}</button>`
+}
+$('dayGrid').innerHTML=grid;
+document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>changeDay(Number(b.dataset.day)))
+}
+}
+
+function review(){
+let entries=Object.keys(state.words);
+if(!entries.length){toast('Mark words learned in the Learn tab first.');return}
+tab='learn';renderLesson();
+$('content').innerHTML=`<h3 class="section-title">Saved vocabulary (${entries.length})</h3>`+entries.sort().map(k=>{
+let w=WORDS.find(x=>x[0].toLowerCase()===k);
+return `<div class="word"><div class="wordmain"><b>${esc(w?w[0]:k)}</b><div class="meta">${esc(w?w[1]:'')}</div></div><button class="sound" data-say="${attr(w?w[0]:k)}">🔊</button><button class="danger" data-remove="${attr(k)}">Remove</button></div>`
+}).join('');
+bindSpeechButtons();
+document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
+delete state.words[b.dataset.remove];save();review();renderHeader()
+})
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function attr(s){return esc(s)}
+
+$('tabs').onclick=e=>{
+let b=e.target.closest('[data-tab]');if(!b)return;
+tab=b.dataset.tab;
+if(tab==='practice'&&!quizItems.length)makeQuiz();
+renderLesson()
+};
+$('level').onchange=e=>{state.level=e.target.selectedIndex;state.day=1;quizItems=[];save();renderLesson()};
+$('track').onchange=e=>{state.track=e.target.value;state.day=1;quizItems=[];save();renderLesson()};
+$('completeBtn').onclick=finish;
+$('prevDay').onclick=()=>changeDay((state.day||1)-1);
+$('nextDay').onclick=()=>changeDay((state.day||1)+1);
+$('listenAll').onclick=playAll;
+$('stopAudio').onclick=()=>{stopSpeech();$('audioStatus').textContent='Audio stopped'};
+$('reviewBtn').onclick=review;
+$('pathBtn').onclick=showPath;
+
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+renderLesson();
+</script>
+</body>
+</html>
